@@ -22,7 +22,7 @@ do
     { time $PYTHON_EXECUTABLE $f < in/$filename.in ; } 2> .time.tmp
     TIME2=$(cat .time.tmp)
 
-    >&2 echo "|[Day $number](https://adventofcode.com/2025/day/$number)|[$f](https://github.com/juanplopes/advent-of-code-2025/blob/main/$f)|$lines|$TIME1|$TIME2"
+    >&2 echo "|[Day $number](https://adventofcode.com/2026/day/$number)|[$f](https://github.com/juanplopes/advent-of-code-2026/blob/main/$f)|$lines|$TIME1|$TIME2"
 done
 
 

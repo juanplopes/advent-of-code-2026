@@ -1,13 +1,6 @@
-import sys
+import sys, collections
     
-state, answer1, answer2 = 50, 0, 0
-for line in sys.stdin.read().splitlines():
-    clicks = (-1 if line[0] == 'L' else 1) * int(line[1:])
-    
-    if clicks < 0: answer2 += abs((state + clicks-1) // 100) - (state == 0)
-    elif clicks > 0: answer2 += abs((state + clicks) // 100)
-    
-    state = (state + clicks) % 100
-    if state == 0: answer1 += 1
-   
-print(answer1, answer2)
+c = collections.Counter(sys.stdin.read().splitlines())
+s = list(sorted((b, int(a)) for a, b in c.items()))
+print(s[-1][1]*s[-2][1]*s[-3][1])
+print(s[0][1]*s[1][1]*s[2][1])
