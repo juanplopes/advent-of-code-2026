@@ -3,10 +3,10 @@ import sys
 P = {(i, j) for i, r in enumerate(sys.stdin.read().splitlines()) for j, c in enumerate(r) if c == '#'}
 
 answer1, answer2 = 0, 0
-for a, b in P:
-    for c, d in P:
-        di, dj = c - a, d - b
-        if di <= 0 or (a - dj, b + di) not in P or (c - dj, d + di) not in P: continue
+for i, j in P:
+    for i2, j2 in P:
+        di, dj = i2 - i, j2 - j
+        if di <= 0 or (i - dj, j + di) not in P or (i2 - dj, j2 + di) not in P: continue
         answer1 += dj == 0
         answer2 += dj >= 0
 
