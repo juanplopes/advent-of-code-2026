@@ -1,16 +1,14 @@
 import sys
 
-T = sys.stdin.read().splitlines()
-P = [(i, j) for i, r in enumerate(T) for j, c in enumerate(r) if c == '#']
-S = set(P)
+P = {(i, j) for i, r in enumerate(sys.stdin.read().splitlines()) for j, c in enumerate(r) if c == '#'}
 
 answer1, answer2 = 0, 0
 for a, b in P:
-    answer1 += sum((a+s, b) in S and (a, b+s) in S and (a+s, b+s) in S 
-                   for s in range(1, len(T)))
-    answer2 += sum((c - a or d - b) and (c - (d - b), d + (c - a)) in S and (a - (d - b), b + (c - a)) in S
-                   for c, d in P)
+    for c, d in P:
+        di, dj = c - a, d - b
+        if di <= 0 or (a - dj, b + di) not in P or (c - dj, d + di) not in P: continue
+        answer1 += dj == 0
+        answer2 += dj >= 0
 
-answer2 //= 4
 print(answer1)
 print(answer2)
