@@ -9,13 +9,11 @@ def conv(text):
     else: return lambda x: int(str(x) + text)
 
 T = [conv(t.strip('[]')) for t in sys.stdin.read().splitlines()[0].split(' ')]
+S, P, answer = {0}, {0}, [1]
+for i in range(1, 1000):
+    S |= (P := {button(x) for x in P for button in T if button(x) < 10000} - S)
+    answer.append(sum(S))
 
-def solve(T, limit):
-    A, B = {0}, {0}
-    for i in range(limit):
-        B = {button(x) for button in T for x in B if button(x) < 10000} - A
-        A |= B
-    return sum(A)
+print(answer[3])
+print(answer[-1])
 
-print(solve(T, 3))
-print(solve(T, 10000))
