@@ -18,7 +18,7 @@ def bfs(start):
 
 def locate(dist, A):
     return [(i, j) for i in range(100) for j in range(100)
-            if all(abs(x-i) + abs(y-j) == dist[k] for k, (x, y) in A.items())]
+            if all(abs(x-i) + abs(y-j) == dist[v] for v, (x, y) in A.items())]
 
 corners = [bfs(v) for v in G if len(G[v]) == 2]
 print(min(G, key=lambda v: max(c[v] for c in corners)))
