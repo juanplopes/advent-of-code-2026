@@ -1,4 +1,4 @@
-import sys, itertools
+import sys
 
 def conv(text):
     if 'o' in text: return lambda x: int(oct(x)[2:])
