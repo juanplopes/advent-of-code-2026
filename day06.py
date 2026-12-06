@@ -8,12 +8,10 @@ for line in sys.stdin.read().splitlines():
         G[y].add(a)
 
 def bfs(start):
-    D, Q = {start: 0}, [start]
-    for v in Q:
-        for u in G[v]:
-            if u not in D:
-                D[u] = D[v] + 1
-                Q.append(u)
+    D, Q = {}, {start}
+    for i in range(len(G)):
+        D |= {v: i for v in Q}
+        Q = {u for v in Q for u in G[v] if u not in D}
     return D
 
 def locate(dist, A):
@@ -26,4 +24,3 @@ print(min(G, key=lambda v: max(c[v] for c in corners)))
 known = {'1': (47, 30), '2': (29, 59), '3': (56, 35)}
 print(next(f"{i},{j}" for i, j in locate(bfs('2026'), known)
             if all(locate(c, {**known, '2026': (i, j)}) for c in corners)))
-
