@@ -4,8 +4,7 @@ T = sys.stdin.read().splitlines()
 seed, start, length = T[0][6:], int(T[1][15:]), int(T[2][17:])
 
 def at(i):
-    if i < len(seed):
-        return seed[i]
+    if i < len(seed): return seed[i]
     step = int(((8*(i-len(seed))+1)**0.5-1)/2)+1
     k = i - len(seed) - step*(step-1)//2+1
     return at(2*step-k-1)
