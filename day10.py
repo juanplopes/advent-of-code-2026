@@ -33,7 +33,7 @@ for i, j in zip(P, P[1:]):
     R, S = find(i, j, '@'), find(i, j, 'S')
     D = bfs(S)
     answer1 *= sum(D[r] for r in R)
-    answer2 *= astar(R, S, lambda U: max(D[p] for p in U))
+    answer2 *= astar(R, S, lambda V: max(D[p] for p in V))
 
 print(answer1)
 print(answer2)
