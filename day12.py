@@ -23,10 +23,8 @@ def graph(start, side, C):
         for j in range(side):
             for ab, c in C[T[start+i][j]].items():
                 put((ab[0], i, j), (ab[1], i, j), c)
-            for a, b, ni, nj in (('U', 'D', i-1, j),
-                                ('D', 'U', i+1, j),
-                                ('L', 'R', i, j-1),
-                                ('R', 'L', i, j+1)):
+            for a, b, ni, nj in (('U', 'D', i-1, j), ('D', 'U', i+1, j),
+                                ('L', 'R', i, j-1), ('R', 'L', i, j+1)):
                 if 0 <= ni < side and 0 <= nj < side:
                     put((a, i, j), (b, ni, nj), 1)
                 else:
