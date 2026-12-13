@@ -12,4 +12,4 @@
 |[Day 8](https://adventofcode.com/2026/day/8)|[day08.py](https://github.com/juanplopes/advent-of-code-2026/blob/main/day08.py)|10|0.058|0.035
 |[Day 10](https://adventofcode.com/2026/day/10)|[day10.py](https://github.com/juanplopes/advent-of-code-2026/blob/main/day10.py)|31|0.970|0.937
 |[Day 11](https://adventofcode.com/2026/day/11)|[day11.py](https://github.com/juanplopes/advent-of-code-2026/blob/main/day11.py)|22|0.853|0.782
-|[Day 12](https://adventofcode.com/2026/day/12)|[day12.py](https://github.com/juanplopes/advent-of-code-2026/blob/main/day12.py)|45|0.491|0.472
+|[Day 12](https://adventofcode.com/2026/day/12)|[day12.py](https://github.com/juanplopes/advent-of-code-2026/blob/main/day12.py)|42|0.491|0.472
